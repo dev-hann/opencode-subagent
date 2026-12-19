@@ -1,12 +1,12 @@
-// Run state: one directory per delegated run under the state dir.
+// Run state: one directory per subagent run under the state dir.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 export function stateDir(env = process.env) {
-  if (env.OPENCODE_DELEGATE_STATE_DIR) return env.OPENCODE_DELEGATE_STATE_DIR;
+  if (env.OPENCODE_SUBAGENT_STATE_DIR) return env.OPENCODE_SUBAGENT_STATE_DIR;
   const base = env.XDG_STATE_HOME || join(homedir(), ".local", "state");
-  return join(base, "opencode-delegate");
+  return join(base, "opencode-subagent");
 }
 
 export function slugify(value) {

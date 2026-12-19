@@ -1,7 +1,7 @@
 {
-  "id": "opencode-delegate",
-  "name": "OpenCode Delegate",
-  "description": "Delegate coding tasks from OpenClaw to a headless OpenCode run with a default-deny agent, worktree isolation, and a stop-and-ask relay.",
+  "id": "opencode-subagent",
+  "name": "OpenCode Subagent",
+  "description": "Run a headless OpenCode session as a scoped subagent of OpenClaw, with a default-deny agent, worktree isolation, and a stop-and-ask relay.",
   "version": "0.1.0",
   "configSchema": {
     "type": "object",

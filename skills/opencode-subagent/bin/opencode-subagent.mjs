@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// opencode-delegate: delegate a coding task from OpenClaw to a headless OpenCode run.
+// opencode-subagent: run a coding task in a headless OpenCode session as a subagent of OpenClaw.
 // Commands: doctor, install, start, status, continue, cleanup, agent-file.
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,7 +27,7 @@ function cwdOrHome(cwd) { return cwd && existsSync(cwd) ? cwd : homedir(); }
 function git(cwd, args) { return spawnSync("git", args, { cwd, encoding: "utf8", timeout: 60000 }); }
 
 export function agentsDir(env = process.env) {
-  if (env.OPENCODE_DELEGATE_AGENTS_DIR) return env.OPENCODE_DELEGATE_AGENTS_DIR;
+  if (env.OPENCODE_SUBAGENT_AGENTS_DIR) return env.OPENCODE_SUBAGENT_AGENTS_DIR;
   return join(env.XDG_CONFIG_HOME || join(homedir(), ".config"), "opencode", "agents");
 }
 export function agentFile(env = process.env) { return join(agentsDir(env), AGENT_ID + ".md"); }
@@ -115,7 +115,7 @@ async function cmdStart(o) {
     if (r.status !== 0) return fail("git worktree add failed: " + (r.stderr || "").trim(), 4);
     createdWorktree = true;
   }
-  const title = o.title || ("delegate: " + o.branch);
+  const title = o.title || ("subagent: " + o.branch);
   const brief = readFileSync(briefPath, "utf8");
   const { dir, meta } = createRunDir({ repo, branch: o.branch, worktree, title, briefPath });
   const timeoutMs = Number(o.timeout || 1800) * 1000;
@@ -186,7 +186,7 @@ const OPTIONS = {
 async function main() {
   const [command] = process.argv.slice(2);
   if (!command || !OPTIONS[command]) {
-    process.stderr.write("usage: opencode-delegate <" + Object.keys(OPTIONS).join("|") + "> [options]\n");
+    process.stderr.write("usage: opencode-subagent <" + Object.keys(OPTIONS).join("|") + "> [options]\n");
     return 2;
   }
   const o = opts(OPTIONS[command]);
