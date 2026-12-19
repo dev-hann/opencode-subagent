@@ -14,7 +14,9 @@ import { createRunDir, latestNdjson, readMeta, slugify, stateDir, writeMeta } fr
 const EXIT = { done: 0, question: 10, blocked: 20, timeout: 21, unfinished: 2 };
 
 function opts(options) {
-  return parseArgs({ args: process.argv.slice(3), options, allowPositionals: false }).values;
+  const config = {};
+  for (const [key, type] of Object.entries(options)) config[key] = { type: type === Boolean ? "boolean" : "string" };
+  return parseArgs({ args: process.argv.slice(3), options: config, allowPositionals: false }).values;
 }
 function emit(value, code) {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");

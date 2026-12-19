@@ -6,11 +6,14 @@
   "license": "UNLICENSED",
   "private": true,
   "engines": { "node": ">=20" },
-  "files": ["openclaw.plugin.json", "README.md", "skills"],
+  "files": ["openclaw.plugin.json", "index.js", "README.md", "skills"],
   "scripts": {
     "test": "node --test skills/opencode-delegate/test/*.test.mjs",
     "doctor": "node ./skills/opencode-delegate/bin/opencode-delegate.mjs doctor",
     "install-agent": "node ./skills/opencode-delegate/bin/opencode-delegate.mjs install --force"
   },
-  "keywords": ["openclaw", "openclaw-plugin", "opencode", "delegation", "headless"]
+  "keywords": ["openclaw", "openclaw-plugin", "opencode", "delegation", "headless"],
+  "openclaw": {
+    "extensions": ["./index.js"]
+  }
 }
