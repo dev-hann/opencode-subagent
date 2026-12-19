@@ -5,7 +5,7 @@ description: Run a coding task in a headless OpenCode session (opencode run) as 
 
 # Run a coding task in OpenCode as a subagent
 
-Everything this skill needs is in this directory: `bin/opencode-subagent.mjs` (CLI), `agents/` (OpenCode agent source, rendered by `install`), `lib/`, `test/`.
+Everything this skill needs is in this directory: `bin/opencode-subagent.mjs` (CLI), `lib/agent.mjs` (OpenCode agent source, rendered by `install`), `lib/`, `test/`.
 
 Let `D` be the directory containing this SKILL.md. Run the CLI with `node D/bin/opencode-subagent.mjs <command>`.
 
