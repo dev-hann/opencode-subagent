@@ -38,6 +38,20 @@ npm test          # node --test
 
 의존성 없음. Node 20 이상.
 
+## 기본 내장 `coding-agent` 스킬과의 차이
+
+OpenClaw에는 `coding-agent`라는 내장 스킬이 있어요. Codex, Claude Code, OpenCode를 백그라운드 워커로 띄우는 절차를 다루고, OpenCode는 `opencode run`을 기본 에이전트로 실행해요.
+
+이 플러그인은 세 가지가 달라요.
+
+| | 내장 `coding-agent` | `opencode-delegate` |
+|---|---|---|
+| 권한 | OpenCode 기본 정책 (전부 허용) | 전용 에이전트가 기본 거부, 허용 목록만 통과 |
+| 결과 전달 | 워커가 `openclaw message send`로 직접 알림 | `QUESTION:` / `BLOCKED:` / `DONE:` 을 파싱해서 종료 코드와 JSON으로 반환 |
+| 기록 | 별도 없음 | 실행마다 로그·세션 기록·정리 명령 |
+
+워커를 직접 조종하며 지켜보고 싶을 때는 내장 스킬이 맞고, 사람이 자리 비운 상태에서 권한 범위를 두고 맡기고 싶을 때는 이 플러그인이 맞아요.
+
 ## 한계
 
 - 셸 허용 목록 안의 `node`, `python3`, `npm run`, `make` 은 프로젝트 코드를 호스트 사용자 권한으로 실행해요. 규칙은 사고 방지용이고 샌드박스가 아니에요.
