@@ -1,0 +1,16 @@
+{
+  "name": "openclaw-plugin-opencode-delegate",
+  "version": "0.1.0",
+  "description": "Delegate coding tasks from OpenClaw to a headless OpenCode run with a default-deny agent, worktree isolation, and a stop-and-ask relay.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "files": ["openclaw.plugin.json", "README.md", "skills"],
+  "scripts": {
+    "test": "node --test skills/opencode-delegate/test/*.test.mjs",
+    "doctor": "node ./skills/opencode-delegate/bin/opencode-delegate.mjs doctor",
+    "install-agent": "node ./skills/opencode-delegate/bin/opencode-delegate.mjs install --force"
+  },
+  "keywords": ["openclaw", "openclaw-plugin", "opencode", "delegation", "headless"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "opencode-delegate",
+  "name": "OpenCode Delegate",
+  "description": "Delegate coding tasks from OpenClaw to a headless OpenCode run with a default-deny agent, worktree isolation, and a stop-and-ask relay.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "skills": ["./skills"]
+}
