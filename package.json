@@ -17,6 +17,7 @@
   "keywords": ["openclaw", "openclaw-plugin", "opencode", "delegation", "headless"],
   "openclaw": {
     "extensions": ["./index.js"],
-    "compat": { "pluginApi": ">=2026.12.15" }
+    "compat": { "pluginApi": ">=2026.12.15" },
+    "build": { "openclawVersion": "2026.12.15" }
   }
 }
