@@ -24,6 +24,16 @@ function emit(value, code) {
 }
 function fail(error, code, extra = {}) { return emit({ ok: false, error, ...extra }, code); }
 function cwdOrHome(cwd) { return cwd && existsSync(cwd) ? cwd : homedir(); }
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// OpenCode picks up a new agent file asynchronously, so look again a few times before failing.
+async function discoverWithRetry(bin, cwd, id, attempts = 8, delayMs = 500) {
+  for (let i = 0; i < attempts; i += 1) {
+    if (agentDiscovered(bin, cwd, id)) return true;
+    if (i < attempts - 1) await sleep(delayMs);
+  }
+  return false;
+}
 function git(cwd, args) { return spawnSync("git", args, { cwd, encoding: "utf8", timeout: 60000 }); }
 
 export function agentsDir(env = process.env) {
@@ -58,7 +68,7 @@ function cmdAgentFile() {
   return 0;
 }
 
-function cmdInstall(o) {
+async function cmdInstall(o) {
   const bin = findOpenCode();
   if (!bin) return fail("OpenCode binary not found (set OPENCODE_BIN)", 3);
   const target = agentFile();
@@ -70,7 +80,7 @@ function cmdInstall(o) {
   mkdirSync(dirname(target), { recursive: true });
   if (previous !== null) writeFileSync(target + ".bak", previous);
   writeFileSync(target, content);
-  const discovered = agentDiscovered(bin, cwdOrHome(process.cwd()), AGENT_ID);
+  const discovered = await discoverWithRetry(bin, cwdOrHome(process.cwd()), AGENT_ID);
   if (!discovered) return fail("agent file written but OpenCode does not list it (check ~/.local/share/opencode/log/opencode.log for 'agent file skipped')", 5, { target, backup: previous !== null ? target + ".bak" : null });
   return emit({ ok: true, target, changed: true, backup: previous !== null ? target + ".bak" : null, discovered }, 0);
 }
@@ -194,7 +204,7 @@ async function main() {
     switch (command) {
       case "doctor": return cmdDoctor();
       case "agent-file": return cmdAgentFile();
-      case "install": return cmdInstall(o);
+      case "install": return await cmdInstall(o);
       case "start": return await cmdStart(o);
       case "status": return cmdStatus(o);
       case "continue": return await cmdContinue(o);
