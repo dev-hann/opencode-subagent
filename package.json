@@ -4,9 +4,12 @@
   "description": "Run a headless OpenCode session as a scoped subagent of OpenClaw, with a default-deny agent, worktree isolation, and a stop-and-ask relay.",
   "type": "module",
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/dev-hann/opencode-subagent.git" },
+  "homepage": "https://github.com/dev-hann/opencode-subagent#readme",
+  "bugs": { "url": "https://github.com/dev-hann/opencode-subagent/issues" },
   "private": true,
   "engines": { "node": ">=20" },
-  "files": ["openclaw.plugin.json", "index.js", "README.md", "LICENSE", "skills"],
+  "files": ["openclaw.plugin.json", "index.js", "README.md", "README.ko.md", "LICENSE", "skills"],
   "scripts": {
     "test": "node --test skills/opencode-subagent/test/*.test.mjs",
     "doctor": "node ./skills/opencode-subagent/bin/opencode-subagent.mjs doctor",
