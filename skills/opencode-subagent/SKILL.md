@@ -1,9 +1,9 @@
 ---
 name: opencode-subagent
-description: Delegate a coding task from OpenClaw to a headless OpenCode run (opencode run) with a default-deny agent, worktree isolation, and a stop-and-ask relay. Use when a code change should be done by OpenCode rather than edited directly, or when the requester asks to hand a task to OpenCode.
+description: Run a coding task in a headless OpenCode session (opencode run) as a scoped subagent of OpenClaw, with a default-deny agent, worktree isolation, and a stop-and-ask relay. Use when a code change should be done by OpenCode rather than edited directly, or when the requester asks to hand a task to OpenCode.
 ---
 
-# Delegate a coding task to OpenCode
+# Run a coding task in OpenCode as a subagent
 
 Everything this skill needs is in this directory: `bin/opencode-subagent.mjs` (CLI), `agents/` (OpenCode agent source, rendered by `install`), `lib/`, `test/`.
 
@@ -59,7 +59,7 @@ Exit codes: 0 done, 10 question, 20 blocked, 21 timeout, 2 not finished, 1 to 5 
 - With an `ask` rule, headless runs reject the request unless `--auto` is passed. `--auto` approves everything not denied. Do not use it with this agent.
 - Plugins can rewrite shell commands before the permission check (for example caveman-native), so each allowed command needs both the plain and the wrapped rule. `doctor` reports the detected wrapper. Override with `OPENCODE_SUBAGENT_WRAP_PREFIX`, or set it to `off`.
 - `opencode_worktree_remove` is available in any linked git worktree and is not gated by permission rules. That is why the brief forbids removing worktrees.
-- A delegated session may write to shared memory on its own. The brief's `[Memory]` line controls it.
+- A subagent session may write to shared memory on its own. The brief's `[Memory]` line controls it.
 - A YAML error in an agent file makes OpenCode skip the file silently. After editing, `doctor` must still print `"ok": true`.
 
 ## Boundaries
